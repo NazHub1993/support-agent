@@ -1,0 +1,46 @@
+from functools import lru_cache
+from typing import Literal, Self
+
+from pydantic import Field, SecretStr, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class Settings(BaseSettings):
+    model_config=SettingsConfigDict(env_file=".env",env_file_encoding="utf-8",extra="ignore")
+
+    #opeani
+    openai_api_key:SecretStr
+    llm_model: str ="gpt-4o-mini"
+    judge_model: str = "gpt-4o"
+    embedding_model: str = "text-embedding-3-small"
+
+    #qdrant
+    qdrant_url: str
+    qdrant_api_key : SecretStr
+    qdrant_collection : str ="nova_support_docs"
+
+    #Retrieval and CRAG
+    reranker_model: str = "BAAI/bge-reranker-base" 
+    crag_upper_threshold: float = Field(0.65, ge=0, le=1)
+    crag_lower_threshold: float = Field(0.30, ge=0, le=1)
+
+    # LangSmith Tracing
+    langsmith_tracing : bool =False
+    langsmith_api_key : SecretStr | None =None
+    langsmith_project: str = "support-agent"
+
+    @model_validator(mode="after")
+    def _validate(self) -> Self:
+        if self.judge_model == self.llm_model:
+            raise ValueError("judge_model must differ from llm_model")
+        if self.crag_lower_threshold >= self.crag_upper_threshold:
+            raise ValueError(
+                "crag_lower_threshold must be below crag_upper_threshold")
+        if self.langsmith_tracing and self.langsmith_api_key is None:
+            raise ValueError(
+                "LANGSMITH_TRACING is on but LANGSMITH_API_KEY is missing")
+        
+        return self
+
+@lru_cache
+def get_settings()-> Settings:
+    return Settings()
