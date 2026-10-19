@@ -7,6 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config=SettingsConfigDict(env_file=".env",env_file_encoding="utf-8",extra="ignore")
 
+    environment: Literal["dev", "test", "prod"] = "dev"
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+
     #opeani
     openai_api_key:SecretStr
     llm_model: str ="gpt-4o-mini"
@@ -26,7 +29,7 @@ class Settings(BaseSettings):
     # LangSmith Tracing
     langsmith_tracing : bool =False
     langsmith_api_key : SecretStr | None =None
-    langsmith_project: str = "support-agent"
+    langsmith_project: str = "Customer-Support-Agent"
 
     @model_validator(mode="after")
     def _validate(self) -> Self:
@@ -41,6 +44,13 @@ class Settings(BaseSettings):
         
         return self
 
-@lru_cache
-def get_settings()-> Settings:
-    return Settings()
+
+_settings = None
+
+
+def get_settings():
+    # Build the settings only once, then reuse them.
+    global _settings
+    if _settings is None:
+        _settings = Settings()
+    return _settings
