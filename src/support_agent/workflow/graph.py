@@ -1,0 +1,78 @@
+from langgraph.graph import END, START, StateGraph
+
+from support_agent.workflow.nodes import (
+    chitchat_reply,
+    classify_intent,
+    escalate,
+    generation_node,
+    grader,
+    
+    retriever,
+    rewrite_query,
+    decline
+)
+from support_agent.workflow.routing import (
+    route_after_classify,
+    route_after_generate,
+    route_after_grading,
+)
+from support_agent.workflow.state import AgentState
+
+
+def build_graph():
+    graph = StateGraph(AgentState)
+
+    # 1. Register the nodes (name -> function)
+    graph.add_node("classify_intent", classify_intent)
+    graph.add_node("rewrite_query", rewrite_query)
+    graph.add_node("retriever", retriever)
+    graph.add_node("grader", grader)
+    
+    graph.add_node("generate", generation_node)
+    graph.add_node("chitchat_reply", chitchat_reply)
+    graph.add_node("escalate", escalate)
+    graph.add_node("decline", decline)
+
+    # 2. Entry point
+    graph.add_edge(START, "classify_intent")
+
+    # 3. Decision A: what kind of message is it?
+    graph.add_conditional_edges(
+        "classify_intent",
+        route_after_classify
+    )
+
+    # 4. Straight part of the pipeline
+    graph.add_edge("rewrite_query", "retriever")
+    graph.add_edge("retriever", "grader")
+
+    # 5. Decision B: did grading find relevant chunks?
+    graph.add_conditional_edges(
+        "grader",
+        route_after_grading
+        
+    )
+
+    
+
+    # 6. Decision C: did the answer have enough coverage?
+    graph.add_conditional_edges(
+        "generate",
+        route_after_generate,
+        {
+            "end": END,
+            "rewrite_query": "rewrite_query",  # retry loop
+            "escalate": "escalate",
+        },
+    )
+
+    # 7. Terminal nodes
+    graph.add_edge("chitchat_reply", END)
+    graph.add_edge("escalate", END)
+    graph.add_edge("decline", END)
+
+    return graph.compile()
+
+
+app = build_graph()
+

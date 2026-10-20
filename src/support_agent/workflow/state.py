@@ -1,26 +1,66 @@
-from typing import TypedDict
+from typing import Literal,TypedDict
+from pydantic import BaseModel, Field
+
+
+class Intent(BaseModel):
+    intent: Literal["support_question", "chitchat", "human_request", "out_of_scope"] = Field(
+        description=(
+            "support_question: asks about the product, account, billing, orders or policies. "
+            "chitchat: greeting, thanks or small talk. "
+            "human_request: asks for a human agent or is clearly frustrated. "
+            "out_of_scope: unrelated to our company, such as general knowledge, news, sports or coding help."
+        )
+    )
+
+
+class ChunkGrade(BaseModel):
+    """Result of grading one retrieved chunk."""
+
+    relevant: bool = Field(
+        description="True if the chunk contains information that helps answer the question."
+    )
+
+
+class Rewritten(BaseModel):
+    rewritten:str=Field(description="Rewritten Query")
+
+
+class Answer(BaseModel):
+    """Result of the answer-generation step."""
+
+    coverage: Literal["full", "partial", "none"] = Field(
+        description=(
+            "full: the context completely answers the question. "
+            "partial: the context answers only part of it. "
+            "none: the context does not answer it."
+        )
+    )
+    answer: str = Field(
+        description="The reply to the customer, based only on the context.")
+    
+
+
+# ---------- Shared state that travels through the graph ----------
 
 class AgentState(TypedDict):
-    #Original user input
-    question:str
-    chat_list:str
+    # Input
+    question: str
+    chat_history: list[dict]  # [{"role": "user", "content": "..."}, ...]
 
-    # intent classification
-    intent:str
+    # Intent classification
+    intent: str
 
-    # rewritten query
-    rewritten_query : str
-    retry_cnt : int
+    # Query rewriting and retry loop
+    rewritten_query: str
+    retry_count: int
 
-    # relevant or irrelevant
-    relevant : bool
-
-    # retrieved_chunks
-    retrieved_chunks : list[dict]
-
-    # after sentence-level-filtering of retrieved chunks
+    # Retrieval and grading
+    retrieved_chunks: list[dict]  # everything hybrid search returned
+    relevant_chunks: list[dict]   # only the chunks that passed grading
+    # optional, sentence-level filtering (build last)
     refined_context_blocks: list[dict]
 
-    # final response and its sources
-    answer:str
+    # Output
+    coverage: str  # "full", "partial" or "none"
+    answer: str
     sources: list[str]
