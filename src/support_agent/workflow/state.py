@@ -36,7 +36,11 @@ class Answer(BaseModel):
         )
     )
     answer: str = Field(
-        description="The reply to the customer, based only on the context.")
+        description=(
+            "A short reply to the customer (maximum 3 sentences), "
+            "based only on the context. Plain text, no markdown, no lists."
+        )
+    )
     
 
 
@@ -64,3 +68,6 @@ class AgentState(TypedDict):
     coverage: str  # "full", "partial" or "none"
     answer: str
     sources: list[str]
+
+    #the phone number for the ticket
+    phone_number: str

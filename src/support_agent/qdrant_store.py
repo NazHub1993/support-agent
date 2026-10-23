@@ -4,6 +4,7 @@ import uuid
 
 from qdrant_client import QdrantClient,models
 from langchain_openai import OpenAIEmbeddings
+from langsmith import traceable
 
 from support_agent.logging import get_logger
 logger=get_logger(__name__)
@@ -57,7 +58,8 @@ def chunk_point_id(source:str,text:str) -> str:
         )
     )
 
-#=============================Index the chunks===============================================
+#=============================Index the chunks=============================================
+@traceable
 def index_chunks(chunks,batch_size:int=5)->None:
     for start in range(0,len(chunks),batch_size):
 

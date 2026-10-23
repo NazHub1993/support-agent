@@ -1,4 +1,5 @@
 from langgraph.graph import END, START, StateGraph
+from langgraph.checkpoint.memory import MemorySaver
 
 from support_agent.workflow.nodes import (
     chitchat_reply,
@@ -9,7 +10,10 @@ from support_agent.workflow.nodes import (
     
     retriever,
     rewrite_query,
-    decline
+    decline,
+
+    collect_phone,
+    clean_phone
 )
 from support_agent.workflow.routing import (
     route_after_classify,
@@ -32,6 +36,8 @@ def build_graph():
     graph.add_node("chitchat_reply", chitchat_reply)
     graph.add_node("escalate", escalate)
     graph.add_node("decline", decline)
+
+    graph.add_node("collect_phone",collect_phone)
 
     # 2. Entry point
     graph.add_edge(START, "classify_intent")
@@ -62,16 +68,17 @@ def build_graph():
         {
             "end": END,
             "rewrite_query": "rewrite_query",  # retry loop
-            "escalate": "escalate",
+            "collect_phone": "collect_phone",
         },
     )
 
     # 7. Terminal nodes
     graph.add_edge("chitchat_reply", END)
+    graph.add_edge("collect_phone","escalate")
     graph.add_edge("escalate", END)
     graph.add_edge("decline", END)
 
-    return graph.compile()
+    return graph.compile(checkpointer=MemorySaver())
 
 
 app = build_graph()

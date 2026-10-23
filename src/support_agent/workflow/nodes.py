@@ -1,3 +1,7 @@
+from langgraph.types import interrupt
+from support_agent.notifications import send_telegram_message
+from langchain_core.output_parsers import StrOutputParser
+from support_agent.ticket import create_ticket
 import re
 from support_agent.workflow.state import AgentState, Answer, ChunkGrade, Intent,Rewritten
 from support_agent.workflow.prompts import CLASSIFY_INTENT_PROMPT,REWRITE_QUERY_PROMPT,GRADE_CHUNK_PROMPT,GENERATE_ANSWER_PROMPT,CHITCHAT_PROMPT
@@ -7,6 +11,11 @@ from langchain_core.prompts import ChatPromptTemplate
 from support_agent.workflow import prompts
 
 from support_agent.hybrid_search import hybrid_search
+
+
+from support_agent.notifications import send_telegram_message
+
+from pathlib import Path
 
 from support_agent.workflow.llm import get_llm
 llm=get_llm()
@@ -30,7 +39,7 @@ def format_context(chunks: list[dict]) -> str:
     parts = [f"[source: {c['source']}]\n{c['text']}" for c in chunks]
     return "\n\n".join(parts)
 
-# ==============================Node1: Classify-Intent
+# ==============================Node1: Classify-Intent==================================
 
 
 def classify_intent(state: AgentState):
@@ -181,13 +190,38 @@ def chitchat_reply(state: AgentState) -> dict:
     })
     return {"answer": result.content, "sources": []}
 
+
 # ---------- Node 7: escalate ----------
+
+
 def escalate(state: AgentState) -> dict:
-    if state.get("intent") == "human_request":
-        message = prompts.HUMAN_REQUEST_MESSAGE
-    else:
-        message = prompts.ESCALATION_MESSAGE
-    return {"answer": message, "sources": []}
+    reason = "human_request" if state.get(
+        "intent") == "human_request" else "no_answer"
+    phone = state.get("phone_number", "")
+
+    # 1. Save the ticket first. If this fails, don't claim a ticket exists.
+    try:
+        ticket_id = create_ticket(
+            reason, state["question"], state["chat_history"], phone)
+    except Exception:
+        return {"answer": prompts.TICKET_FAILED_MESSAGE, "sources": []}
+
+    # 2. Notify the team. A Telegram failure must not lose the ticket.
+    recent = format_chat_history(state["chat_history"][-4:])
+    send_telegram_message(
+        f"New support ticket #{ticket_id}\n"
+        f"Reason: {reason}\n"
+        f"Question: {state['question']}\n"
+        f"Phone: {phone or 'not provided'}\n\n"
+        f"Recent chat:\n{recent}"
+    )
+
+    # 3. Tell the customer.
+    template = (
+        prompts.HUMAN_REQUEST_MESSAGE if reason == "human_request"
+        else prompts.ESCALATION_MESSAGE
+    )
+    return {"answer": template.format(ticket_id=ticket_id), "sources": []}
 
 #=============Node 8: Out-Of-Scope Questions====================================
 def decline(state: AgentState) -> dict:
@@ -196,7 +230,18 @@ def decline(state: AgentState) -> dict:
 
 
 
+def clean_phone(raw: str) -> str:
+    """Return the number without spaces/dashes/brackets, or "" if it looks invalid."""
+    phone = re.sub(r"[ \-()]", "", raw.strip())
+    if re.fullmatch(r"\+?\d{10,15}", phone):
+        return phone
+    return ""
 
 
-
-
+def collect_phone(state: AgentState) -> dict:
+    # Pauses the graph. The caller shows this text and sends the answer back.
+    raw = interrupt(
+        "The collected customer facing information is not enough to answer your question.So our team can reach you about this, please enter your phone number "
+        "(or type 'skip'):"
+    )
+    return {"phone_number": clean_phone(raw)}

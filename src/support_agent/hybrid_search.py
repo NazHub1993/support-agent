@@ -1,5 +1,6 @@
 from support_agent.qdrant_store import (embedding_model,client)
 from qdrant_client import models
+from langsmith import traceable
 
 from support_agent.config import get_settings
 settings=get_settings()
@@ -9,7 +10,7 @@ logger=get_logger(__name__)
 
 COLLECTION=settings.qdrant_collection
 
-
+@traceable
 def hybrid_search(query:str,top_k:int=5,prefetch_k:int=10):
 
     query_dense=embedding_model.embed_documents([query])[0]

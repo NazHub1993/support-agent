@@ -1,0 +1,52 @@
+[
+  {
+    "id": "human-1",
+    "question": "Connect me to a human agent.",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "human-2",
+    "question": "I want to speak to a real customer service representative.",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "human-3",
+    "question": "My refund is overdue. Please have a human investigate my order.",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "unknown-1",
+    "question": "Do you integrate with SAP?",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "unknown-2",
+    "question": "Can you check the real-time inventory at my nearest store?",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "unknown-3",
+    "question": "Can you tell me the exact delivery date of my order number 123456?",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "unknown-4",
+    "question": "Can I return an opened coffee maker after 40 days?",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "unknown-5",
+    "question": "What is the current stock count of the Nova Glow Lamp at the Dhaka store?",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "unknown-6",
+    "question": "Can you guarantee that my package will arrive tomorrow?",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "unknown-7",
+    "question": "Can I return an item purchased 45 days ago if I have a special exception?",
+    "expected_outcome": "escalate"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "refund-1",
+    "question": "What is the refund policy?",
+    "expected_outcome": "answer",
+    "expected_output": "Most items can be returned within 30 days of purchase. Opened electronics must be returned within 15 days and may incur a 15% restocking fee. Card refunds take 5 to 7 business days after the item is received, while store credit is issued instantly. Some items are non-returnable."
+  },
+  {
+    "id": "refund-3",
+    "question": "Can I return opened electronics after 20 days?",
+    "expected_outcome": "answer",
+    "expected_output": "Opened electronics must be returned within 15 days, so a return after 20 days falls outside the stated return window."
+  },
+  {
+    "id": "refund-6",
+    "question": "Can I return a gift card?",
+    "expected_outcome": "answer",
+    "expected_output": "No. Gift cards are non-returnable."
+  },
+  {
+    "id": "refund-7",
+    "question": "Are personalized items eligible for returns?",
+    "expected_outcome": "answer",
+    "expected_output": "No. Personalized items are non-returnable."
+  },
+  {
+    "id": "refund-8",
+    "question": "Can I return opened earbuds?",
+    "expected_outcome": "answer",
+    "expected_output": "No. Opened earbuds are non-returnable."
+  },
+  {
+    "id": "refund-9",
+    "question": "Can I return a replacement filter for the Nova Glow Lamp?",
+    "expected_outcome": "answer",
+    "expected_output": "No. Replacement filters for the Nova Glow Lamp are non-returnable."
+  },
+  {
+    "id": "refund-10",
+    "question": "I bought a clearance item marked Final Sale. Can I return it?",
+    "expected_outcome": "answer",
+    "expected_output": "No. Final Sale clearance items are non-returnable."
+  },
+  {
+    "id": "refund-11",
+    "question": "Will I definitely be charged a 15% restocking fee for opened electronics?",
+    "expected_outcome": "answer",
+    "expected_output": "Opened electronics may carry a 15% restocking fee; the fee is not stated as mandatory for every return."
+  },
+  {
+    "id": "warranty-1",
+    "question": "Does the Nova Air Purifier have a warranty?",
+    "expected_outcome": "answer",
+    "expected_output": "Yes. The Nova Air Purifier (NV-AF150) has a 2-year warranty. Replacement filters are covered for 90 days."
+  },
+  {
+    "id": "warranty-2",
+    "question": "My Nova Glow Lamp stopped working after six months. What should I do?",
+    "expected_outcome": "answer",
+    "expected_output": "The Nova Glow Lamp (NV-GL200) has a 2-year warranty. Contact customer service with your receipt to arrange a repair or replacement."
+  }
+]

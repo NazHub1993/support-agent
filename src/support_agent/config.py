@@ -31,6 +31,11 @@ class Settings(BaseSettings):
     langsmith_api_key : SecretStr | None =None
     langsmith_project: str = "Customer-Support-Agent"
 
+    database_url: SecretStr
+
+    telegram_bot_token:str
+    telegram_chat_id:str
+
     @model_validator(mode="after")
     def _validate(self) -> Self:
         if self.judge_model == self.llm_model:

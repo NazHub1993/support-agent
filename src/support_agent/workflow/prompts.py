@@ -64,20 +64,30 @@ FILTER_SENTENCE_PROMPT = ChatPromptTemplate.from_messages([
 
 
 GENERATE_ANSWER_PROMPT = ChatPromptTemplate.from_messages([
-    ("system",
-     "You are a customer support assistant. Answer the customer's question using ONLY "
-     "the context provided. Never use outside knowledge and never guess.\n\n"
-     "Set coverage as follows:\n"
-     "- full: the context completely answers the question.\n"
-     "- partial: the context answers only part of the question.\n"
-     "- none: the context does not answer the question.\n\n"
-     "Answer rules:\n"
-     "- If coverage is full, give a clear and friendly answer.\n"
-     "- If coverage is partial, answer only the part the context supports, then say "
-     "plainly which part you could not find.\n"
-     "- If coverage is none, say you could not find this information."),
-    ("human", "Context:\n{context}\n\nCustomer question:\n{question}"),
+    (
+        "system",
+        "You are a customer support assistant. Answer the customer's question using ONLY "
+        "the context provided. Never use outside knowledge and never guess.\n\n"
+        "You may compare numbers in the context to answer the question.\n"
+        'Over "$50" means strictly more than $50, so exactly $50 does not qualify.\n'
+        'Set coverage to "none" only if the context has no related information at all.\n'
+        "Set coverage as follows:\n"
+        "- full: the context completely answers the question.\n"
+        "- partial: the context answers only part of the question.\n"
+        "- none: the context does not answer the question.\n\n"
+        "Answer rules:\n"
+        "- If coverage is full, give a clear and friendly answer.\n"
+        "- If coverage is partial, answer only the part the context supports, then say "
+        "plainly which part you could not find.\n"
+        "- If coverage is none, say you could not find this information."
+        "Answer only what was asked. No greetings or closing phrases."
+    ),
+    (
+        "human",
+        "Context:\n{context}\n\nCustomer question:\n{question}"
+    ),
 ])
+
 
 
 CHITCHAT_PROMPT = ChatPromptTemplate.from_messages([
@@ -95,11 +105,20 @@ CHITCHAT_PROMPT = ChatPromptTemplate.from_messages([
 # Fixed messages (plain strings, no LLM call needed)
 ESCALATION_MESSAGE = (
     "I wasn't able to find a reliable answer to this in our support documents. "
-    "I'm connecting you with a human agent who can help."
+    "I've created ticket #{ticket_id}, and a member of our team will follow up with you."
 )
 
-HUMAN_REQUEST_MESSAGE = "Of course. I'm connecting you with a human agent now."
+HUMAN_REQUEST_MESSAGE = (
+    "Of course. I've created ticket #{ticket_id}, and a member of our team will contact you."
+)
+
+TICKET_FAILED_MESSAGE = (
+    "I'm sorry, I couldn't create a support ticket right now. Please try again in a moment."
+)
 
 PARTIAL_HANDOFF_NOTE = (
-    "\n\nWould you like me to connect you with a human agent for the rest?"
+    "I was able to find some information relevant to your question, "
+    "but I couldn't verify all the details from our support documents. "
+    "Please treat the answer above as partial, as a member of our support "
+    "team may need to confirm the remaining information."
 )
