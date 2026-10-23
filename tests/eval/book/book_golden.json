@@ -1,0 +1,518 @@
+[
+  {
+    "id": "s1-1",
+    "question": "At which battle did medieval shopkeepers famously win the spurs of their enemies?",
+    "reference_answer": "At Courtrai, where the medieval shopkeepers more than won their spurs, since they won the spurs of their enemies.",
+    "evidence_quote": "Courtrai, where the mediaeval shopkeepers\nmore than won their spurs",
+    "page": 16,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s1-2",
+    "question": "Which empress, said by the Britons to have come out of Britain, was the mother of Constantine?",
+    "reference_answer": "The Empress Helena, whom the Britons boasted as one of their own, was the mother of Constantine.",
+    "evidence_quote": "Out of Britain,\nas the Britons boasted, came at length the great\nEmpress Helena, who was the mother of Constantine.",
+    "page": 23,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s1-3",
+    "question": "How did the change from slave to serf lead to people gaining rights, according to Chesterton?",
+    "reference_answer": "A serf could be shut in but not shut out, because he belonged to the land. Once he belonged to the land it could not be long before the land belonged to him, and whatever has roots will have rights.",
+    "evidence_quote": "The slave became the serf; that\nis, he could be shut in, but not shut out. When\nonce he belonged to the land, it could not be\nlong before the land belonged to him.",
+    "page": 28,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s1-4",
+    "question": "Why did people in the Dark Ages tend to be conservative rather than progressive?",
+    "reference_answer": "Because the Dark Ages looked backward to a Good Time Going, not forward to a good time coming. The more of the past a man kept, the more he kept of fair law and a free state, so the motives that make a man progressive now made him conservative then.",
+    "evidence_quote": "All the motives that make a man a\nprogressive now made a man a conservative then.",
+    "page": 33,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s1-5",
+    "question": "According to legend, who brought the Holy Grail to Britain and where did he take it?",
+    "reference_answer": "St. Joseph of Arimathea carried the cup of the Last Supper and the Crucifixion to the shrine in Avalon, now called Glastonbury.",
+    "evidence_quote": "St. Joseph carried the cup which held the wine of\nthe Last Supper and the blood of the Crucifixion\nto that shrine in Avalon which we now call\nGlastonbury",
+    "page": 38,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s1-6",
+    "question": "What does Chesterton think of the idea that race, such as Celts versus Teutons, drove people's actions in history?",
+    "reference_answer": "He rejects it. He argues that people killed, spared, married and made kings or slaves for almost any other reason, and that race was never a motive or even an excuse.",
+    "evidence_quote": "Race was not only never at\nany given moment a motive, but it was never\neven an excuse.",
+    "page": 44,
+    "type": "opinion",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s1-7",
+    "question": "Who was Alfred, and what sort of man does Chesterton say he was at the start?",
+    "reference_answer": "Alfred was the Wessex leader who eventually turned the tide against the Danes. Chesterton says there was something humble and even accidental about him at first, calling him a great understudy because it was the king's younger brother who won at Ashdown.",
+    "evidence_quote": "brother. There is, from the first, something\nhumble and even accidental about Alfred. He\nwas a great understudy.",
+    "page": 52,
+    "type": "person_or_group",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s1-8",
+    "question": "How does the reputation of the Anglo-Saxons as practical people compare with what they were really like?",
+    "reference_answer": "They are supposed to be the practical, hardy part of English blood, but in fact they were more hopelessly unpractical than any Celt. They were the mystics, and the one thing they did thoroughly well was to christen England.",
+    "evidence_quote": "as a fact the Anglo-Saxons were\nmore hopelessly unpractical than any Celt.",
+    "page": 58,
+    "type": "comparison",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s2-1",
+    "question": "What larger historical role does Chesterton assign to William the Conqueror beyond being Duke of Normandy or King of England?",
+    "reference_answer": "Chesterton says William has a title much higher than Duke or King: like Julius Caesar and St. Augustine, he was the ambassador of Europe to Britain, the Norman being a gate through which civilization entered.",
+    "evidence_quote": "William of Falaise has in\nhistory a title much higher than that of Duke of\nNormandy or King of England.",
+    "page": 62,
+    "type": "person_or_group",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s2-2",
+    "question": "Why did feudalism in the Dark Ages produce a kind of local liberty?",
+    "reference_answer": "Feudal units grew out of the intense localism of the Dark Ages, when hills without roads shut in a valley like a garrison and men had only a countryside rather than a country. The lord grew larger than the king, which bred local lordship and a kind of local liberty.",
+    "evidence_quote": "The feudal units grew\nthrough the lively localism of the Dark Ages,\nwhen hills without roads shut in a valley like a\ngarrison.",
+    "page": 66,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s2-3",
+    "question": "Which French king, a contemporary of Richard the Lionheart, also went on the same Crusade?",
+    "reference_answer": "Philip Augustus of France, known as a cautious and coldly public-spirited statesman, went on the same Crusade as Richard.",
+    "evidence_quote": "Philip Augustus, Richard's contemporary in\nFrance, had the name of a particularly cautious\nand coldly public-spirited statesman ; yet Philip\nAugustus went on the same Crusade.",
+    "page": 73,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s2-4",
+    "question": "How did the Muslim ban on images affect Christian art during the Crusades, according to Chesterton?",
+    "reference_answer": "The Moslem veto on imagery stimulated Western art to defy it: statuary came to life, and the image, merely because it was called an idol, became an ensign and a weapon. As a result the Iconoclasts made more statues than they destroyed.",
+    "evidence_quote": "Statuary quickened and\ncame to life under the veto of the enemy as\nunder a benediction. The image, merely because\nit was called an idol",
+    "page": 78,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s2-5",
+    "question": "Who killed Thomas Becket, and on whose word did they go to Canterbury?",
+    "reference_answer": "Four feudal murderers were sent into the cloisters of Canterbury by the word of King Henry II. They went to destroy a traitor but ended up creating a saint.",
+    "evidence_quote": "his\nword sent four feudal murderers into the cloisters\nof Canterbury, who went there to destroy a\ntraitor and who created a saint.",
+    "page": 91,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s2-6",
+    "question": "What does Chesterton think Magna Carta really represented?",
+    "reference_answer": "He holds that Magna Carta was not a step towards democracy but was a step away from despotism, and that keeping both truths in mind gives a key to the rest of English history.",
+    "evidence_quote": "Magna Carta was not a step towards democracy, but it was a step away from despotism.",
+    "page": 96,
+    "type": "opinion",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s2-7",
+    "question": "How did the condition of rural people change between the beginning of the Dark Ages and the fourteenth century?",
+    "reference_answer": "At the beginning of the Dark Ages society was as much a slave state as old South Carolina, but by the fourteenth century it was almost a state of peasant proprietors like modern France. Chesterton notes this happened without laws or wars against slavery.",
+    "evidence_quote": "By the fourteenth century it was almost\nas much a state of peasant proprietors as modern\nFrance.",
+    "page": 102,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s2-8",
+    "question": "What is the difference between an esquire and a squire?",
+    "reference_answer": "An esquire was an incomplete, probationary position, the tadpole of knighthood, whereas a squire is a complete and assured position, the status of the owners and rulers of rural England in recent centuries.",
+    "evidence_quote": "No two historic things could well be more different\nthan an esquire and a squire. The first was above\nall things an incomplete and probationary position",
+    "page": 107,
+    "type": "comparison",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s3-1",
+    "question": "What was the key difference between the mediaeval Guilds and modern Trades Unions in relation to property?",
+    "reference_answer": "The Guilds were confederations of men with property who sought to ensure that each man kept that property, whereas Trades Unions are confederations of men without property, trying to balance its absence by numbers and the necessary character of their labour.",
+    "evidence_quote": "labour. The Guilds were confederations of men\nwith property, seeking to ensure each man in the\npossession of that property.",
+    "page": 112,
+    "type": "comparison",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s3-2",
+    "question": "Why did mediaeval Christendom's strong local feeling lead to a real estrangement between European peoples?",
+    "reference_answer": "The localism encouraged by Christian faith and affections grew into an excessive and exclusive parochialism, with rival shrines of the same saint. Men began to feel foreigners did not eat or drink like Christians and even doubted whether they were Christians.",
+    "evidence_quote": "led at\nlast to an excessive and exclusive parochialism.",
+    "page": 117,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s3-3",
+    "question": "What epitaph was given to Edward I, and why does Chesterton say it was true in a sense opposite to its intention?",
+    "reference_answer": "The epitaph called him 'Edward the Tall, who was the hammer of the Scots.' Chesterton says he did not break the Scots but made them, forging them into a sword on the anvil of his blows.",
+    "evidence_quote": "Here lies Edward the Tall, who was\nthe hammer of the Scots",
+    "page": 122,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s3-4",
+    "question": "What did the mediaeval idea of divine right of kings offer as an advantage, according to Chesterton?",
+    "reference_answer": "It set a limit to the ambitions of the rich, because royal power was not for sale, like the power of heaven.",
+    "evidence_quote": "The advantage of \" divine right,1* or irremovable legitimacy, is this ; that there is a limit\nto the ambitions of the rich.",
+    "page": 133,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s3-5",
+    "question": "Who was Wat Tyler and what happened to him at the peasants' rising?",
+    "reference_answer": "He was a leader of the peasants' revolt against the lords' attempt to force serfs back into servitude. He was treacherously stabbed by the Mayor of London during the parley outside the city, which sparked battle and massacre.",
+    "evidence_quote": "The\ntreacherous stabbing of Tyler by the Mayor gave\nthe signal for battle and massacre on the spot.",
+    "page": 137,
+    "type": "person_or_group",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s3-6",
+    "question": "What does Chesterton think of the popular image of Richard III as a monstrous hunchbacked villain?",
+    "reference_answer": "He considers it a caricature put about by Richard's meaner successor. Richard was not really a hunchback or an ogre, and was apparently a good and popular king.",
+    "evidence_quote": "Of course, scarcely a line of him was like the\ncaricature with which his much meaner successor\nplacarded the world when he was dead.",
+    "page": 142,
+    "type": "opinion",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s3-7",
+    "question": "What change in English farming did Sir Thomas More mean when he said 'sheep are eating men'?",
+    "reference_answer": "An intensive type of agriculture was giving way to a very extensive type of pasture, so that spaces once divided among many farmers were put under a solitary shepherd.",
+    "evidence_quote": "an intensive type\nof agriculture was giving way to a very extensive\ntype of pasture.",
+    "page": 148,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s3-8",
+    "question": "Why did Henry VIII break with the Papacy, and how did the Pope respond?",
+    "reference_answer": "Henry took a passionate fancy to Anne Boleyn, one of his queen's ladies, and expected the Pope to grant him a concession. The Pope denied the new marriage, and Henry dissolved the old relations with the Papacy.",
+    "evidence_quote": "The Pope denied\nthe new marriage ; and Henry, in a storm and\ndarkness of anger, dissolved all the old relations\nwith the Papacy.",
+    "page": 153,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s4-1",
+    "question": "What was the name of the popular revolt against Thomas Cromwell's government, and what did it aim at?",
+    "reference_answer": "It was called the Pilgrimage of Grace, and its programme was practically the restoration of the old religion.",
+    "evidence_quote": "The revolt bore the name of the Pilgrimage of\nGrace, and its programme was practically the\nrestoration of the old religion.",
+    "page": 158,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s4-2",
+    "question": "Why does Chesterton treat the destruction of the guilds as such a fundamental act of the Tudor-era upheaval?",
+    "reference_answer": "Because the mediaeval Trade Unions were struck down: soldiers broke into the guilds' buildings and the new nobility seized their funds. He says that merely saying the guilds declined is about as true as saying Caesar decayed from natural causes.",
+    "evidence_quote": "The mediaeval\nTrade Unions were struck down, their buildings\nbroken into by the soldiery, and their funds\nseized by the new nobility.",
+    "page": 162,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s4-3",
+    "question": "How does Chesterton contrast England with Spain at the time of the Armada?",
+    "reference_answer": "Spain stood for Imperialism in the complete and colossal sense, almost civilization itself, while England was small, dingy, provincial and undeveloped, like the Boers. So the Armada was a victory of a small nationality that astonished even the victors, and the greatness of Spain was the glory of England.",
+    "evidence_quote": "It was the greatness of Spain that was the glory of\nEngland. It is only when we realize that the\nEnglish were, by comparison, as dingy, as undeveloped",
+    "page": 168,
+    "type": "comparison",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s4-4",
+    "question": "Who were the Hohenzollerns, according to Chesterton, and how did they rise during the Thirty Years' War?",
+    "reference_answer": "They were a small, ambitious family of money-lenders turned squires in the north-east, thrifty and thoroughly selfish. They adopted Luther's theories rather thinly and lent their savage hinds as soldiers to the Protestant side, winning promotion, though their principality was then only the old Mark of Brandenburg.",
+    "evidence_quote": "a small\nambitious family of money-lenders who had\nbecome squires, vigilant, thrifty, thoroughly\nselfish",
+    "page": 174,
+    "type": "person_or_group",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s4-5",
+    "question": "What was the basic principle behind Puritanism, according to Chesterton, and how far did it reach?",
+    "reference_answer": "It was the anti-sacramental principle that the mind of man can alone directly deal with the mind of God. It applied not just to sacraments but to art, letters, music and even good manners, so no singer or story-teller could translate God's voice into earthly beauty.",
+    "evidence_quote": "It was the principle that the\nmind of man can alone directly deal with the\nmind of God. It may shortly be called the antisacramental principle",
+    "page": 178,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s4-6",
+    "question": "Who was the test case in the seventeenth-century quarrel over whether a King could tax without Parliament's consent?",
+    "reference_answer": "John Hampden, the great Buckinghamshire magnate, who challenged the legality of a tax Charles I imposed, professedly for a national navy.",
+    "evidence_quote": "The test case\nwas that of Hampden, the great Buckinghamshire magnate, who challenged the legality of\na tax which Charles imposed, professedly for a\nnational navy.",
+    "page": 184,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s4-7",
+    "question": "What does Chesterton think of the English breaking the promise made to the Irish after the siege of Limerick?",
+    "reference_answer": "He treats it as a grave wrong: the Irish remembering it was a tragic necessity, but it was far more tragic that the English forgot it, since he who forgets his sin repeats it incessantly.",
+    "evidence_quote": "necessity that the Irish should remember it ; b ut\nit was far more tragic that the English forgot it.",
+    "page": 196,
+    "type": "opinion",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s4-8",
+    "question": "What did John Churchill do when William of Orange landed at Torbay?",
+    "reference_answer": "Churchill went to James with professions of love and loyalty, went out in arms as if to defend the country from invasion, and then calmly handed the army over to the invader.",
+    "evidence_quote": "of love and loyalty, went forth in arms as if\nto defend the country from invasion, and then\ncalmly handed the army over to the invader.",
+    "page": 201,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s5-1",
+    "question": "Why does Chesterton say the wars against America and France revealed the true nature of the English Parliament?",
+    "reference_answer": "Because when republicanism entered the world the Whig aristocrats instantly fought two great wars with it, which showed that their world was an aristocracy and the reverse of a democracy.",
+    "evidence_quote": "two great wars with them. America and France\nrevealed the real nature of the English Parliament.",
+    "page": 210,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s5-2",
+    "question": "What does Chesterton mean when he says that all men are equal, and how does he illustrate it?",
+    "reference_answer": "He says equality does not mean men look alike, just as all pennies are equal without looking identical; they are equal in their one absolute character. Symbolically, all men bear the image of the King of Kings.",
+    "evidence_quote": "the most practical summary of equality that all\nmen bear the image of the King of Kings.",
+    "page": 214,
+    "type": "explanation",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s5-3",
+    "question": "What did Wellington reportedly say in order to dismiss Napoleon?",
+    "reference_answer": "Wellington seems to have thought he had dismissed Napoleon by saying that Napoleon was not really a gentleman.",
+    "evidence_quote": "he had dismissed Napoleon by saying he was not\nreally a gentleman.",
+    "page": 218,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s5-4",
+    "question": "Who was William Cobbett and why does Chesterton consider him important?",
+    "reference_answer": "Cobbett was the last and greatest of the yeomen, the small farming class being devoured by the great estates. Chesterton says he was the one man who saw the tendency of the time as a whole and challenged it as a whole, so he went without support.",
+    "evidence_quote": "Cobbett, the last and greatest of\nthe yeomen, of the small farming class which the",
+    "page": 226,
+    "type": "person_or_group",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s5-5",
+    "question": "How does England's treatment of Ireland compare with France's treatment of Burgundy?",
+    "reference_answer": "France made Burgundy French, but England has never succeeded in making Ireland English, and has never even tried. England has tried to combine identification with superiority.",
+    "evidence_quote": "succeeded in making Ireland English, as Burgundy has been made French, but we have never",
+    "page": 231,
+    "type": "comparison",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s5-6",
+    "question": "Which politician extended the vote to the artisans in the generation after the Reform Bill?",
+    "reference_answer": "Disraeli extended the franchise to the artisans, partly as a party move against his rival Gladstone.",
+    "evidence_quote": "English aristocracy being no longer genuine, extended the f ranchise to the artisans, partly, indeed,",
+    "page": 238,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s5-7",
+    "question": "What does Chesterton think it shows that Trade Unionists who know nothing of the Middle Ages ended up resembling the old Guilds?",
+    "reference_answer": "He regards it as a striking and even staggering tribute to mediaeval morality, with the clinching logic of coincidence, since men without mediaeval belief arrived at something like the Guild by themselves.",
+    "evidence_quote": "this fact is itself the most striking\nand even staggering tribute to mediaeval morality.",
+    "page": 243,
+    "type": "opinion",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "s5-8",
+    "question": "Which country's border was crossed that finally awakened the English common people to the German threat?",
+    "reference_answer": "The Germans stepped across the border of Belgium, which showed the English the real nature of the culture and organization they had admired.",
+    "evidence_quote": "He in whose honour all had been said and\nsung stirred, and stepped across the border of\nBelgium.",
+    "page": 249,
+    "type": "fact_lookup",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "mh-1",
+    "question": "Why did the book call the monastery 'the key of our history' in the Anglo-Saxon age, and what did the later destruction of the monasteries do to the poor in England?",
+    "reference_answer": "In the early chapters the monastery is presented as the extraordinary practical institution at the heart of English history, which taught and enriched the land mile by mile. Much later the book argues that when the monasteries were swept away in the Great Pillage and the medieval system of hospitality destroyed, tramps and beggars became a problem, leading to the Poor Law and a drift towards servitude.",
+    "evidence_quotes": [
+      {
+        "quote": "the monastery, which was, in many ways, to be\nthe key of our history",
+        "page": 49
+      },
+      {
+        "quote": "When the monasteries were swept away\nand the mediaeval system of hospitality destroyed,\ntramps and beggars became a problem",
+        "page": 240
+      }
+    ],
+    "type": "multi_hop",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "mh-2",
+    "question": "How does the book's account of the Conqueror's personal plan collapsing compare with its view of the eighteenth-century aristocrats who claimed Norman descent?",
+    "reference_answer": "The book says the Conqueror's great but personal plan collapsed into the chaos of Stephen's reign, just as the first Plantagenet's did into the Barons' Wars. Later it says the eighteenth-century great gentry were in the position of Napoleonic marshals rather than Norman knights, being descended from usurers and thieves rather than from true feudal warriors, so the typical aristocrat was the typical upstart.",
+    "evidence_quotes": [
+      {
+        "quote": "just\nas the great but personal plan of the Conqueror\ncollapsed after all into the chaos of the Stephen\ntransition",
+        "page": 94
+      },
+      {
+        "quote": "the oligarchs were descended from\nusurers and thieves. That, for good or evil, was\nthe paradox of England",
+        "page": 224
+      }
+    ],
+    "type": "multi_hop",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "mh-3",
+    "question": "Why does the book treat Alfred's baptism of Guthrum as so important, and how does it return to Alfred near the end of the book?",
+    "reference_answer": "The book argues that Guthrum's baptism was more important than the Treaty of Wedmore, because Alfred's religious demand outlasted the compromise and even the Danish king Canute bowed to the cross. In the conclusion it comes back to Alfred, placing him with Abbo on the side of civilization against barbarians, the same side on which it says the Englishman and the Frenchman should stand.",
+    "evidence_quotes": [
+      {
+        "quote": "the baptism of Guthrum is\nreally much more important than the Treaty of\nWedmore",
+        "page": 53
+      },
+      {
+        "quote": "the\nEnglishman and the Frenchman should be on\nthe same side as that Alfred and Abbo should be\non the same side",
+        "page": 252
+      }
+    ],
+    "type": "multi_hop",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "mh-4",
+    "question": "In what sense was Parliament already a governing class in the fourteenth century, and how did that show up in its treatment of the commons in the eighteenth century?",
+    "reference_answer": "In the Peasants' Revolt period Parliament was already not merely a governing body but a governing class, as contemptuous of the peasants as it later was of the Chartists, with a war between the Commons and the commons. In the eighteenth century Parliament passed bill after bill enclosing the surviving common lands for great landlords, which the book calls the prime irony that the Commons were destroying the commons.",
+    "evidence_quotes": [
+      {
+        "quote": "Already Parliament is not\nmerely a governing body but a governing class.",
+        "page": 138
+      },
+      {
+        "quote": "the prime political\nirony of our history, that the Commons were\ndestroying the commons",
+        "page": 225
+      }
+    ],
+    "type": "multi_hop",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "mh-5",
+    "question": "What does the book say Magna Carta achieved, and how does it relate Napoleon's code to the idea of equality?",
+    "reference_answer": "The book says Magna Carta was not a step towards democracy but a step away from despotism, and that the English sincerely loved liberty but lost equality and fraternity. Later it says that Napoleon's code, which the English have misunderstood, rested on equality: when millions are equally subject to one law, social life is a level, whereas the English kept liberty for an aristocracy.",
+    "evidence_quotes": [
+      {
+        "quote": "Magna Carta was not a step towards democracy, but it was a step away from despotism.",
+        "page": 96
+      },
+      {
+        "quote": "when millions are equally\nsubject to one law, it makes little difference if\nthey are also subject to one lawgiver",
+        "page": 217
+      }
+    ],
+    "type": "multi_hop",
+    "expected_outcome": "answer"
+  },
+  {
+    "id": "un-1",
+    "question": "How many barrels of gunpowder were discovered in the cellar beneath the House of Lords during the Gunpowder Plot of 1605?",
+    "why_unanswerable": "The Gunpowder Plot is never mentioned in the text; no hits for gunpowder, Fawkes, Catesby, 1605 or barrel.",
+    "keywords_checked": [
+      "Gunpowder",
+      "Fawkes",
+      "Catesby",
+      "1605",
+      "barrel"
+    ],
+    "type": "unanswerable",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "un-2",
+    "question": "What major engineering projects did Isambard Kingdom Brunel undertake for the Great Western Railway?",
+    "why_unanswerable": "Brunel is never discussed; the text only mentions railways in passing metaphors, and no Nightingale/Brunel/Stephenson/Arkwright content exists.",
+    "keywords_checked": [
+      "Brunel",
+      "Stephenson",
+      "Arkwright",
+      "Nightingale",
+      "railway"
+    ],
+    "type": "unanswerable",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "un-3",
+    "question": "What exact percentage of England's population died in the Black Death of 1348-49?",
+    "why_unanswerable": "The Black Death is mentioned only as a plague that thinned the population; no figure, percentage, or date is given.",
+    "keywords_checked": [
+      "Black Death",
+      "per cent",
+      "percent",
+      "thousand",
+      "population",
+      "plague"
+    ],
+    "type": "unanswerable",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "un-4",
+    "question": "How did Akbar the Great organise land revenue collection in the Mughal Empire?",
+    "why_unanswerable": "Mughal India is outside the book's scope (England only); no mention of Akbar, Mughal or Mogul.",
+    "keywords_checked": [
+      "Akbar",
+      "Mughal",
+      "Mogul"
+    ],
+    "type": "unanswerable",
+    "expected_outcome": "escalate"
+  },
+  {
+    "id": "un-5",
+    "question": "In which city's car park were the remains of Richard III identified by DNA analysis, and in what year?",
+    "why_unanswerable": "Requires modern (2012) archaeological knowledge; the 1917 text discusses Richard III only as a riddle and has no mention of Leicester, DNA, excavation of his remains, or a car park.",
+    "keywords_checked": [
+      "Leicester",
+      "DNA",
+      "skeleton",
+      "excavat",
+      "archaeolog",
+      "carbon",
+      "Richard III"
+    ],
+    "type": "unanswerable",
+    "expected_outcome": "escalate"
+  }
+]

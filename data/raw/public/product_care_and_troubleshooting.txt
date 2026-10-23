@@ -1,0 +1,86 @@
+NOVA RETAIL PRODUCT CARE AND TROUBLESHOOTING GUIDE
+
+This guide covers setup, care and common problems for Nova products. For warranty claims, see the Warranty Claims Guide.
+
+NOVA GLOW LAMP (NV-GL200)
+
+Q: How do I change the brightness or color temperature?
+A: Tap the touch panel on the base to cycle through the five brightness levels. Press and hold for 2 seconds to cycle through the three color temperatures, from warm 2700K to cool 6500K. You can also set both in the Nova Home app.
+
+Q: The lamp will not turn on. What should I do?
+A: Check that the USB-C power cable is firmly seated in the base and plugged into the original 12 W adapter. If the lamp still does not respond, reset it by holding the touch panel for 10 seconds until the light blinks twice.
+
+Q: Can I use the USB-C port in the base to charge my phone?
+A: Yes. The USB-C port in the base provides charging for phones and other small devices while the lamp is plugged in.
+
+NOVA AIR PURIFIER (NV-AF150)
+
+Q: How do I know when to replace the filter?
+A: The filter indicator light turns red when the filter needs replacing. Replace the filter every 6 months, or sooner if you use the purifier in a dusty or smoky room. The replacement filter is NV-AF150-F and costs $34.99.
+
+Q: How do I replace the filter?
+A: Unplug the purifier, turn it over, and twist the base cover counterclockwise to remove it. Take out the old filter, remove the plastic wrap from the new filter, insert it with the arrow pointing up, and replace the cover. Then hold the filter button for 3 seconds to reset the indicator light.
+
+Q: The purifier is too loud at night.
+A: Use sleep mode, which runs at 24 dB and dims all lights. Sleep mode is selected by pressing the moon button.
+
+Q: How do I clean the purifier?
+A: Wipe the outside with a dry or slightly damp cloth. Do not wash or vacuum the HEPA filter. Never submerge the purifier in water.
+
+NOVA PULSE EARBUDS (NV-EB300)
+
+Q: How do I pair the earbuds with my phone?
+A: Open the charging case, press and hold the button on the back of the case for 3 seconds until the light flashes white, then select Nova Pulse in your phone's Bluetooth settings. The earbuds use Bluetooth 5.3.
+
+Q: How long does the battery last?
+A: The earbuds play for up to 8 hours on a single charge. The charging case adds enough charge for up to 32 hours in total.
+
+Q: Can I wear the earbuds while exercising?
+A: Yes. The earbuds have IPX4 sweat resistance, which protects against sweat and light splashes. They are not waterproof and should not be worn while swimming or showering.
+
+Q: One earbud is not working.
+A: Put both earbuds back in the case, close the lid for 10 seconds, then open it and try again. If the problem continues, hold the case button for 10 seconds to reset the pairing and pair the earbuds again.
+
+NOVA BREW COFFEE MAKER (NV-CM500)
+
+Q: How do I descale the coffee maker?
+A: Descale every 3 months. Fill the water tank with one descaler packet (kit NV-CM500-D, $12.99) and water up to the MAX line, run a full brew cycle without coffee, then run two cycles of fresh water to rinse.
+
+Q: How do I program the timer?
+A: Press the clock button and set the current time. Then press the timer button and set the brew time. The 24-hour timer lets you schedule a brew up to a day ahead.
+
+Q: The grinder is making a loud noise.
+A: Empty the bean hopper and check for small stones or foreign objects. Use only whole coffee beans. Do not use flavored or oily beans, which can clog the grinder.
+
+NOVA CHARGE POWER BANK (NV-PB10K)
+
+Q: How do I know how much charge is left?
+A: Press the power button once. Four indicator lights show the remaining charge, with each light representing about 25 percent.
+
+Q: How fast does it charge?
+A: The power bank supports 20 W USB-C fast charging. With a compatible phone and cable, it can charge a phone about 2.5 times from full.
+
+Q: Can I take the power bank on a plane?
+A: The power bank has a 10,000 mAh capacity, which is under the common airline limit of 100 Wh for carry-on bags. It must be in your carry-on baggage, not in checked luggage.
+
+NOVA HOME HUB (NV-HB100)
+
+Q: How do I set up the Home Hub?
+A: Plug in the hub, download the Nova Home app, create an account, and follow the on-screen steps to connect the hub to your Wi-Fi network. The hub works with the Nova Glow Lamp and the Nova Air Purifier through the app.
+
+Q: The hub lost its Wi-Fi connection.
+A: Unplug the hub for 30 seconds and plug it back in. If it still does not reconnect, open the Nova Home app and choose Reconnect Wi-Fi.
+
+NOVA TRAIL BACKPACK (NV-BP45)
+
+Q: How do I clean the backpack?
+A: Spot clean with a damp cloth and mild soap. Do not machine wash or tumble dry. Let it air dry away from direct heat.
+
+Q: Is the backpack fully waterproof?
+A: No. The backpack is water-resistant, which protects against light rain, but it is not waterproof. For heavy rain, use a rain cover or keep valuables in waterproof bags.
+
+Q: What laptops fit in the padded sleeve?
+A: The padded laptop sleeve fits laptops up to 16 inches.
+
+CONTACT
+Still need help? Call 1-800-555-0142 or email support@novaretail.example.

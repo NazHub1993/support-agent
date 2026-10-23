@@ -46,9 +46,12 @@ REWRITE_QUERY_PROMPT = ChatPromptTemplate.from_messages([
 
 GRADE_CHUNK_PROMPT = ChatPromptTemplate.from_messages([
     ("system",
-     "You are checking whether a document chunk helps answer a customer's question. "
-     "Mark the chunk relevant only if it contains information that helps answer the "
-     "question. A chunk that is only about the same general topic is not relevant."),
+     "You are checking whether a document chunk could help answer a question. "
+     "Mark the chunk relevant if it contains any fact, name, date, number, explanation "
+     "or opinion that answers the question or part of it. For a question with several "
+     "parts, a chunk that answers one part is relevant. Mark it not relevant only if it "
+     "is unrelated or merely shares general topic words without useful information. "
+     "When in doubt, mark it relevant."),
     ("human", "Question:\n{question}\n\nChunk:\n{chunk}"),
 ])
 
@@ -68,18 +71,23 @@ GENERATE_ANSWER_PROMPT = ChatPromptTemplate.from_messages([
         "system",
         "You are a customer support assistant. Answer the customer's question using ONLY "
         "the context provided. Never use outside knowledge and never guess.\n\n"
+        "The context is a set of excerpts. Combine information from all of them; the "
+        "answer may be spread across several excerpts. The excerpts may contain OCR "
+        "typos or odd spelling; read through them.\n"
         "You may compare numbers in the context to answer the question.\n"
         'Over "$50" means strictly more than $50, so exactly $50 does not qualify.\n'
-        'Set coverage to "none" only if the context has no related information at all.\n'
         "Set coverage as follows:\n"
-        "- full: the context completely answers the question.\n"
-        "- partial: the context answers only part of the question.\n"
-        "- none: the context does not answer the question.\n\n"
+        "- full: the context contains the facts needed to answer the question, even if "
+        "it words them differently from the question.\n"
+        "- partial: the context answers one part of the question but a key part is missing.\n"
+        '- none: the context has no information that answers the question. Use "none" '
+        "only in that case; do not use it just because the wording differs.\n\n"
         "Answer rules:\n"
-        "- If coverage is full, give a clear and friendly answer.\n"
+        "- If coverage is full, give a clear and friendly answer that includes every key "
+        "fact the context gives for the question (names, dates, reasons), not only the first one.\n"
         "- If coverage is partial, answer only the part the context supports, then say "
         "plainly which part you could not find.\n"
-        "- If coverage is none, say you could not find this information."
+        "- If coverage is none, say you could not find this information.\n"
         "Answer only what was asked. No greetings or closing phrases."
     ),
     (

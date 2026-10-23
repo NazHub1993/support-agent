@@ -15,7 +15,7 @@ from deepeval.test_case import LLMTestCase
 from eval_runner import run_case
 
 
-DATASET_PATH = Path(__file__).parent / "golden" / "golden2.json"
+DATASET_PATH = Path(__file__).parent / "golden" / "golden_master.json"
 
 # Use your existing judge model configuration if you have one.
 THRESHOLD = 0.7

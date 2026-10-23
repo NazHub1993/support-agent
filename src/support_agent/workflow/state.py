@@ -37,8 +37,9 @@ class Answer(BaseModel):
     )
     answer: str = Field(
         description=(
-            "A short reply to the customer (maximum 3 sentences), "
-            "based only on the context. Plain text, no markdown, no lists."
+            "A concise reply to the customer (up to 5 sentences), based only on the "
+            "context, covering every key fact it gives for the question. "
+            "Plain text, no markdown, no lists."
         )
     )
     

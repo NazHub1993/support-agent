@@ -85,11 +85,13 @@ def grader(state:AgentState):
 
     grader_chain=GRADE_CHUNK_PROMPT | grader_llm
 
-    for c in chunks:
-        result=grader_chain.invoke({"question":question,"chunk":c["text"]})
+    # grade all chunks in parallel; results come back in the same order
+    results=grader_chain.batch(
+        [{"question":question,"chunk":c["text"]} for c in chunks])
+    for c,result in zip(chunks,results):
         if result.relevant == True:
             relevant_chunks.append(c)
-        
+
     retry_count = state["retry_count"]
     if len(relevant_chunks) == 0:
         retry_count += 1
@@ -151,8 +153,8 @@ def generation_node(state: AgentState):
     final_context = ""
     source_list = []
 
-    for block in relevant_chunks:
-        final_context += block["text"] + "\n\n"
+    for number, block in enumerate(relevant_chunks, start=1):
+        final_context += f"[Excerpt {number}]\n{block['text']}\n\n"
 
         # "D:\...\return_policy.pdf" -> "return_policy.pdf"
         file_name = Path(block["source"]).name
