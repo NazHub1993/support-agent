@@ -1,130 +1,114 @@
-# Nova Retail Support Agent
+# CRAG Customer Support Agent
 
-A customer-support assistant for a fictional retailer, built as a **corrective RAG (CRAG)** pipeline on LangGraph. It answers from company documents, checks its own retrieval, retries with a rewritten query when the evidence is weak, and hands off to a human (support ticket plus Telegram alert) when it cannot answer.
+Corrective RAG support agent for a fictional retailer (Nova Retail). Built with LangGraph, Pinecone hybrid search and FastAPI.
 
-It ships with a streaming chat UI (plain HTML, CSS and JS) served by a FastAPI backend.
+**[Live demo](https://support-agent-wge6.onrender.com/)** (free tier: first load takes ~1 min)
 
-## How it works
+![CRAG pipeline](docs/gifs/crag-pipeline.gif)
 
+## Pipeline
+
+```mermaid
+flowchart TD
+    Q[Question] --> C{Classify intent}
+    C -->|chitchat| R1[Reply]
+    C -->|out of scope| R2[Decline]
+    C -->|support question| RW[Rewrite query]
+    C -->|wants a human| P
+    RW --> H[Hybrid search<br/>dense + sparse, RRF]
+    H --> G{Grade chunks}
+    G -->|relevant| GEN[Generate answer]
+    G -->|none relevant| RT{Retries left?}
+    GEN -->|full coverage| A[Answer + sources]
+    GEN -->|partial| RT
+    RT -->|yes, max 2| RW
+    RT -->|no| P[Ask phone number<br/>LangGraph interrupt]
+    P --> T[Postgres ticket + Telegram alert]
 ```
-question
-   │
-   ▼
-classify_intent ──► chitchat ──────────────► reply
-   │          ├──► out_of_scope ───────────► polite decline
-   │          └──► human_request ──┐
-   ▼                               │
-rewrite_query  ◄──────────┐        │
-   ▼                      │ retry  │
-retriever (hybrid)        │ (max 2)│
-   ▼                      │        │
-grader (per-chunk LLM) ───┤        │
-   ▼ relevant chunks      │        │
-generate ─────────────────┘        │
-   │ full coverage                 ▼
-   ▼                         collect_phone (graph interrupt)
- answer + sources                  ▼
-                              escalate: Postgres ticket + Telegram alert
-```
 
-- **Hybrid retrieval:** Pinecone serverless with two indexes: dense embeddings (`text-embedding-3-small`) and sparse keyword vectors (Pinecone's hosted `pinecone-sparse-english-v0`). Both are queried and the rankings are fused with RRF (k=60).
-- **Corrective loop:** every retrieved chunk is graded for relevance. No relevant chunks, or an answer that does not fully cover the question, triggers a query rewrite and another attempt, up to 2 retries.
-- **Human-in-the-loop:** failures pause the graph with `interrupt()`, ask for a phone number, then create the ticket and send the alert.
-- **Separate judge model:** generation uses `gpt-4o-mini`; evaluation uses `gpt-4o`, and the config refuses to start if they are the same.
-- **Semantic chunking with a size cap:** a semantic splitter followed by a 1,500-character limit with small-chunk merging, so no chunk is huge or tiny.
+## Features
+
+| Feature | How |
+|---|---|
+| Corrective RAG | LLM grades every chunk, rewrites the query, retries up to 2 times |
+| Hybrid search | Pinecone dense (`text-embedding-3-small`) + sparse (`pinecone-sparse-english-v0`), fused with RRF (k=60) |
+| Human handoff | `interrupt()` pauses the graph, collects a phone number, opens a ticket, alerts Telegram |
+| Scope guardrail | Intent classifier declines off-topic requests before retrieval |
+| Conversation memory | Follow-ups are rewritten with chat history |
+| Incremental ingestion | SHA-256 file hashes; only changed files are re-chunked and re-indexed |
+| Streaming API | FastAPI + Server-Sent Events, 20 requests/min per IP |
+
+| Hybrid search | Human handoff |
+|---|---|
+| ![Hybrid search](docs/gifs/hybrid-search.gif) | ![Human handoff](docs/gifs/human-handoff.gif) |
+| **Scope guardrail** | **Conversation memory** |
+| ![Guardrail](docs/gifs/guardrail.gif) | ![Memory](docs/gifs/memory.gif) |
 
 ## Evaluation
 
-Measured with DeepEval (threshold 0.7) on 50 questions about a public-domain book (*A Short History of England*, Chesterton, 1917): 45 answerable (5 multi-hop) and 5 unanswerable. The book is used because it is a neutral corpus with known ground truth.
+DeepEval, GPT-4o judge, 101-question golden set (89 answer, 6 escalate, 4 decline, 2 chitchat).
 
-| | Baseline (recursive chunks) | Current (semantic chunks + tuned grader/generator) |
-|---|---|---|
-| Answerable questions answered | 37 / 45 | **44 / 45** |
-| Unanswerable correctly escalated | 5 / 5 | 5 / 5 |
-| Multi-hop with correct outcome | 3 / 5 | 5 / 5 |
-| Faithfulness | 0.989 | 0.989 |
-| Contextual recall | 0.932 | 0.977 |
-| Contextual precision | 0.950 | 0.895 |
-| Answer relevancy | 0.962 | 0.904 |
-| Correctness vs reference | 0.719 | 0.736 |
+| Metric | Score |
+|---|---|
+| Correct outcome | 97 / 101 |
+| Faithfulness | 0.981 |
+| Contextual recall | 0.957 |
+| Contextual precision | 0.849 |
+| Correctness | 0.806 |
+| Answer relevancy | 0.803 |
 
-Results moved by one or two cases between runs, so treat small differences as noise.
+Weakest: answer relevancy. Answers include neighbouring facts from the same chunk.
 
-These results were measured when retrieval ran on Qdrant (BM25 sparse vectors). The vector store is now Pinecone with a learned sparse model, so re-run the evaluation before quoting them for the current version.
+## Run locally
 
-### Known limitations
-- **Correctness is the weakest metric** (0.736): answers are faithful to the sources but sometimes incomplete.
-- **Some retrieval misses** that no prompt change can fix. Next steps would be a reranker and a larger `top_k`.
-- **Contextual precision dropped** after loosening the grader. A reranker would help ordering.
-- The Nova golden set was not re-run after the latest prompt changes.
-- `reranker_model` and the CRAG thresholds exist in the config but the pipeline does not use them yet.
-
-## Run it
-
-Requirements: Python 3.11+, an OpenAI key, a Pinecone API key (free Starter plan), a Postgres database, and a Telegram bot (use a test chat). The Pinecone indexes are created automatically on the first sync.
+Needs: Python 3.11+, OpenAI key, Pinecone key, Postgres, Telegram bot.
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
+python -m venv .venv && .venv\Scripts\activate
 cd backend
-pip install -r requirements.txt
-pip install -e .
-copy .env.example .env      # then fill in your keys
-```
-
-All commands below run from `backend/`. Create the tickets table and index the documents in `backend/data/raw/public/`:
-
-```bash
+pip install -r requirements.txt && pip install -e .
+copy .env.example .env                      # fill in keys
 python scripts/reset/create_ticket_table.py
-python scripts/new_arrival/sync_data.py     # type YES to (re)build the Pinecone namespace
+python scripts/new_arrival/sync_data.py     # index documents into Pinecone
+python -m uvicorn server:api --port 8000    # http://localhost:8000
 ```
 
-Start the app and open http://localhost:8000:
+One question from the CLI: `python scripts/ask.py "your question" --chunks`
+
+## Docker
 
 ```bash
-python -m uvicorn server:api --port 8000
+docker build -t crag-project .
+docker run --env-file backend/.env -p 8000:8000 crag-project
 ```
 
-Command-line chat without the UI: `python scripts/check_workflow.py`. One question with step timings: `python scripts/ask.py "your question"` (add `--chunks` to see the retrieved text).
+## Deploy (Render)
+
+1. New Web Service → connect this repo → runtime **Docker**.
+2. Add the `.env` keys as environment variables, plus `PORT=8000`.
+3. Health check path: `/api/health`.
 
 ## API
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /api/chat` | Body `{session_id, message}`. Streams server-sent events: `step` (pipeline progress), then `answer` (text, sources) or `needs_phone`. |
-| `POST /api/chat/resume` | Body `{session_id, phone}`. Resumes a paused handoff and streams the result. |
-| `GET /api/health` | Status check. |
+| `POST /api/chat` | `{session_id, message}` → SSE: `step`, then `answer` or `needs_phone` |
+| `POST /api/chat/resume` | `{session_id, phone}` → resumes the handoff |
+| `GET /api/health` | Status |
 
-Sessions and chat history are held in memory, so they reset when the server restarts. Requests are limited to 20 per minute per client.
-
-## Project layout
+## Layout
 
 ```
-frontend/              index.html, style.css, app.js (served by the backend)
+frontend/                 chat UI (HTML, CSS, JS)
 backend/
-  server.py            FastAPI app (streaming + static frontend)
+  server.py               FastAPI app
   src/support_agent/
-    workflow/          LangGraph nodes, routing, prompts, state
-    pinecone_store.py  Pinecone indexes: embed, upsert, delete
-    hybrid_search.py   dense + sparse search fused with RRF
-    chunking.py        semantic chunker with size limits
-  scripts/             ingestion, sync and check scripts
-  tests/eval/          golden datasets and DeepEval scripts
-  data/, data_book/    source documents
-  pyproject.toml, requirements.txt, .env
+    workflow/             LangGraph nodes, routing, prompts
+    pinecone_store.py     embed, upsert, delete
+    hybrid_search.py      dense + sparse search, RRF
+  scripts/                ingestion and checks
+  tests/eval/             golden set, DeepEval scripts
+Dockerfile
 ```
 
-### Run the book evaluation
-
-From `backend/`:
-
-```bash
-python scripts/book/ingest_book.py --chunker semantic
-python tests/eval/book/eval_book.py --chunker semantic --tag full_sem
-```
-
-On Windows set `PYTHONUTF8=1` first; DeepEval's own runner crashes on cp1252 consoles, so the script calls its metrics directly.
-
-## Notes
-- The Nova documents were written for this project and are fictional.
-- This is a portfolio demo. Do not enter real personal data, and put a spending cap on the OpenAI key before hosting it publicly.
+Nova Retail documents are fictional. Portfolio demo: do not enter real personal data.
