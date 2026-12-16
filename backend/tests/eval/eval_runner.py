@@ -21,8 +21,10 @@ def run_case(question: str, chat_history: list[dict] | None = None) -> dict:
 
     if "__interrupt__" in result:
         outcome = "escalate"
-    elif result.get("intent") in ("chitchat", "decline"):   # use your real intent names
-        outcome = result["intent"]
+    elif result.get("intent") == "chitchat":
+        outcome = "chitchat"
+    elif result.get("intent") == "out_of_scope":            # routed to the decline node
+        outcome = "decline"
     else:
         outcome = "answer"
 

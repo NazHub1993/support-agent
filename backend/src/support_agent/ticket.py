@@ -13,8 +13,12 @@ CREATE TABLE IF NOT EXISTS tickets (
     status        TEXT NOT NULL DEFAULT 'open',
     reason        TEXT NOT NULL,
     question      TEXT NOT NULL,
-    chat_history  JSONB NOT NULL DEFAULT '[]'
+    chat_history  JSONB NOT NULL DEFAULT '[]',
+    phone         TEXT
 );
+
+-- Tables created before the phone column existed get it added.
+ALTER TABLE tickets ADD COLUMN IF NOT EXISTS phone TEXT;
 """
 
 

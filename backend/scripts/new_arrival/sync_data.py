@@ -3,16 +3,13 @@ import json
 import sys
 from pathlib import Path
 
-from qdrant_client import models
-
 from support_agent.chunking import chunk_documents
 from support_agent.config import get_settings
 from support_agent.smart_parser import smart_parser      
-from support_agent.qdrant_store import client, ensure_collection, index_chunks
-from support_agent.delete_qdrant import delete_collection
+from support_agent.pinecone_store import delete_namespace, delete_source, ensure_indexes, index_chunks
 
 settings = get_settings()
-collection_name = settings.qdrant_collection
+namespace = settings.pinecone_namespace
 
 DATA_DIR = Path("data")
 STATE_FILE = Path("ingest_state.json")    # remembers {resolved_file_path: hash}
@@ -44,41 +41,27 @@ def delete_file_chunks(source):
     """Remove every chunk that came from this file.
 
     `source` must be the full resolved path, because that is what the parsers
-    store in each chunk's "source" payload field."""
-    client.delete(
-        collection_name=collection_name,
-        points_selector=models.FilterSelector(
-            filter=models.Filter(must=[
-                models.FieldCondition(
-                    key="source",
-                    match=models.MatchValue(value=source),
-                )
-            ])
-        ),
-    )
+    store as each chunk's "source" (and what its Pinecone id prefix is built from)."""
+    deleted = delete_source(source)
+    print(f"   removed {deleted} old chunks")
 
 
 def start_fresh():
-    """First run: no state file, so rebuild the collection from scratch."""
+    """First run: no state file, so rebuild the namespace from scratch."""
     if not sys.stdin.isatty():
-        # A scheduled run has nobody to type YES. Never wipe the collection unattended.
+        # A scheduled run has nobody to type YES. Never wipe the index unattended.
         print("No state file found and no interactive terminal. Run this script once "
               "manually to do the first full build, then schedule it.")
         sys.exit(1)
 
-    answer = input(f'No state file found. This deletes collection "{collection_name}" '
-                   f'and rebuilds it. Type YES to continue: ')
+    answer = input(f'No state file found. This deletes everything in Pinecone namespace '
+                   f'"{namespace}" and rebuilds it. Type YES to continue: ')
     if answer != "YES":
         print("Cancelled")
         return False
 
-    delete_collection(client, collection_name)
-    ensure_collection(collection_name)
-    client.create_payload_index(
-        collection_name=collection_name,
-        field_name="source",
-        field_schema=models.PayloadSchemaType.KEYWORD,
-    )
+    ensure_indexes()                 # creates the dense and sparse indexes on first use
+    delete_namespace(namespace)
     return True
 
 

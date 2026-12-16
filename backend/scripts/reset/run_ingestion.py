@@ -3,20 +3,20 @@ from support_agent.config import get_settings
 settings=get_settings()
 
 from support_agent.folder_loader import TraverseFolder
-from support_agent.qdrant_store import client,ensure_collection,index_chunks
-from support_agent.delete_qdrant import delete_collection
+from support_agent.pinecone_store import count,delete_namespace,ensure_indexes,index_chunks
 
-collection_name=settings.qdrant_collection
+namespace=settings.pinecone_namespace
 
 def main():
-    answer=input(f"""This deletes collection: {collection_name} and rebuilds it.Press "YES" to continue:""")
+    answer=input(f"""This deletes Pinecone namespace: {namespace} and rebuilds it.Press "YES" to continue:""")
 
     if answer != "YES":
         print("=====Rebuild Cancelled===")
         return
 
-    #Remove the old data
-    delete_collection(client,collection_name)
+    #Create the indexes if needed, then remove the old data
+    ensure_indexes()
+    delete_namespace(namespace)
 
     #Traverse the entire data folder and collect the parsed documents
     documents=TraverseFolder("data")
@@ -28,10 +28,9 @@ def main():
     print(f"=========The chunks are created========: ",len(chunks))
 
 
-    #indexing the chunks in qdrant_cloud
-    ensure_collection(collection_name)
+    #indexing the chunks in Pinecone (dense + sparse indexes)
     index_chunks(chunks)
-    print("==================The indexed chunks are stored in Qdrant Cloud============")
+    print(f"==================Indexed into Pinecone: {count(namespace)} chunks============")
 
 
     print("================Ingestion Pipeline Runned===================================")

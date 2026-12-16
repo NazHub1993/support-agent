@@ -21,7 +21,7 @@ def _opt(name: str, default: str) -> str:  # read before support_agent.config is
 
 CHUNKER = _opt("--chunker", "recursive")  # which ingested collection to evaluate
 TAG = _opt("--tag", "")                   # suffix for the output files
-os.environ["QDRANT_COLLECTION"] = f"history_book_chesterton_{CHUNKER}"
+os.environ["PINECONE_NAMESPACE"] = f"history_book_chesterton_{CHUNKER}"
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))

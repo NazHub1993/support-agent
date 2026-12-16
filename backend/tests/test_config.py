@@ -5,8 +5,7 @@ from support_agent.config import Settings
 
 BASE = {
     "openai_api_key": "sk-test",
-    "qdrant_url": "http://localhost:6333",
-    "qdrant_api_key": "qd-test",
+    "pinecone_api_key": "pc-test",
 }
 
 
@@ -16,7 +15,7 @@ def make_settings(**overrides: object) -> Settings:
 def test_defaults():
     s=make_settings()
     assert s.llm_model != s.judge_model
-    assert s.qdrant_collection == "nova_support_docs"
+    assert s.pinecone_namespace == "nova_support_docs"
 
 def test_judge_must_differ_from_generator():
     with pytest.raises(ValidationError):

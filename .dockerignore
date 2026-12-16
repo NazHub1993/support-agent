@@ -1,0 +1,16 @@
+# never put secrets in the image
+**/.env
+
+# local environment and caches
+.venv/
+**/__pycache__/
+**/.pytest_cache/
+.git/
+.github/
+
+# not needed to run the server
+backend/data_book/
+backend/.deepeval/
+backend/tests/
+backend/ingest_state*.json
+backend/logs/

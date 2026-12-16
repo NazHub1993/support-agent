@@ -1,7 +1,6 @@
 from support_agent.config import get_settings
 from support_agent.logging import configure_logging
 from support_agent.hybrid_search import hybrid_search
-from qdrant_client import models
 
 def main():
     settings=get_settings()

@@ -1,4 +1,4 @@
-"""Ingest the Chesterton book into its OWN Qdrant collection (never the Nova one).
+"""Ingest the Chesterton book into its OWN Pinecone namespace (never the Nova one).
 
 Usage:
     python scripts/book/ingest_book.py --preview                 # clean only, no network
@@ -21,7 +21,7 @@ args = ap.parse_args()
 
 # Must be set before support_agent.config is imported.
 COLLECTION = f"history_book_chesterton_{args.chunker}"
-os.environ["QDRANT_COLLECTION"] = COLLECTION
+os.environ["PINECONE_NAMESPACE"] = COLLECTION
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -100,9 +100,9 @@ def main() -> None:
         return
 
     from support_agent.config import get_settings
-    from support_agent.qdrant_store import client, ensure_collection, index_chunks
+    from support_agent.pinecone_store import count, ensure_indexes, index_chunks
 
-    name = get_settings().qdrant_collection
+    name = get_settings().pinecone_namespace
     assert name == COLLECTION, name
     if args.chunker == "recursive":
         chunks = recursive_chunks(pages, str(BOOK.resolve()))
@@ -114,9 +114,9 @@ def main() -> None:
     sizes = sorted(len(c["text"]) for c in chunks)
     print(f"chunks: {len(chunks)} | chars min/median/p90/max: "
           f"{sizes[0]}/{sizes[len(sizes) // 2]}/{sizes[int(len(sizes) * .9)]}/{sizes[-1]}")
-    ensure_collection(name)
-    index_chunks(chunks, batch_size=5)  # ids are deterministic, so re-runs are idempotent
-    print("indexed into", name, "| points:", client.count(name).count)
+    ensure_indexes()
+    index_chunks(chunks)  # ids are deterministic, so re-runs are idempotent
+    print("indexed into namespace", name, "| chunks:", count(name), "(count can lag a few seconds)")
 
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ generate ─────────────────┘        │
                               escalate: Postgres ticket + Telegram alert
 ```
 
-- **Hybrid retrieval:** Qdrant Cloud with dense embeddings (`text-embedding-3-small`) plus BM25 sparse vectors, fused with RRF.
+- **Hybrid retrieval:** Pinecone serverless with two indexes: dense embeddings (`text-embedding-3-small`) and sparse keyword vectors (Pinecone's hosted `pinecone-sparse-english-v0`). Both are queried and the rankings are fused with RRF (k=60).
 - **Corrective loop:** every retrieved chunk is graded for relevance. No relevant chunks, or an answer that does not fully cover the question, triggers a query rewrite and another attempt, up to 2 retries.
 - **Human-in-the-loop:** failures pause the graph with `interrupt()`, ask for a phone number, then create the ticket and send the alert.
 - **Separate judge model:** generation uses `gpt-4o-mini`; evaluation uses `gpt-4o`, and the config refuses to start if they are the same.
@@ -50,6 +50,8 @@ Measured with DeepEval (threshold 0.7) on 50 questions about a public-domain boo
 
 Results moved by one or two cases between runs, so treat small differences as noise.
 
+These results were measured when retrieval ran on Qdrant (BM25 sparse vectors). The vector store is now Pinecone with a learned sparse model, so re-run the evaluation before quoting them for the current version.
+
 ### Known limitations
 - **Correctness is the weakest metric** (0.736): answers are faithful to the sources but sometimes incomplete.
 - **Some retrieval misses** that no prompt change can fix. Next steps would be a reranker and a larger `top_k`.
@@ -59,30 +61,31 @@ Results moved by one or two cases between runs, so treat small differences as no
 
 ## Run it
 
-Requirements: Python 3.11+, an OpenAI key, a Qdrant Cloud cluster, a Postgres database, and a Telegram bot (use a test chat).
+Requirements: Python 3.11+, an OpenAI key, a Pinecone API key (free Starter plan), a Postgres database, and a Telegram bot (use a test chat). The Pinecone indexes are created automatically on the first sync.
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
+cd backend
 pip install -r requirements.txt
 pip install -e .
 copy .env.example .env      # then fill in your keys
 ```
 
-Create the tickets table and index the documents in `data/raw/public/`:
+All commands below run from `backend/`. Create the tickets table and index the documents in `backend/data/raw/public/`:
 
 ```bash
 python scripts/reset/create_ticket_table.py
-python scripts/new_arrival/sync_data.py     # type YES to (re)build the collection
+python scripts/new_arrival/sync_data.py     # type YES to (re)build the Pinecone namespace
 ```
 
 Start the app and open http://localhost:8000:
 
 ```bash
-python -m uvicorn support_agent.server:api --port 8000
+python -m uvicorn server:api --port 8000
 ```
 
-Command-line chat without the UI: `python scripts/check_workflow.py`.
+Command-line chat without the UI: `python scripts/check_workflow.py`. One question with step timings: `python scripts/ask.py "your question"` (add `--chunks` to see the retrieved text).
 
 ## API
 
@@ -97,17 +100,23 @@ Sessions and chat history are held in memory, so they reset when the server rest
 ## Project layout
 
 ```
-src/support_agent/
-  workflow/        LangGraph nodes, routing, prompts, state
-  hybrid_search.py Qdrant dense + sparse search
-  chunking.py      semantic chunker with size limits
-  server.py        FastAPI app (streaming + static frontend)
-frontend/          index.html, style.css, app.js
-scripts/           ingestion, sync and check scripts
-tests/eval/        golden datasets and DeepEval scripts
+frontend/              index.html, style.css, app.js (served by the backend)
+backend/
+  server.py            FastAPI app (streaming + static frontend)
+  src/support_agent/
+    workflow/          LangGraph nodes, routing, prompts, state
+    pinecone_store.py  Pinecone indexes: embed, upsert, delete
+    hybrid_search.py   dense + sparse search fused with RRF
+    chunking.py        semantic chunker with size limits
+  scripts/             ingestion, sync and check scripts
+  tests/eval/          golden datasets and DeepEval scripts
+  data/, data_book/    source documents
+  pyproject.toml, requirements.txt, .env
 ```
 
 ### Run the book evaluation
+
+From `backend/`:
 
 ```bash
 python scripts/book/ingest_book.py --chunker semantic

@@ -17,7 +17,7 @@ def route_after_classify(state: AgentState) -> Literal["rewrite_query", "chitcha
 def route_after_grading(state: AgentState) -> Literal["generate", "rewrite_query", "escalate", "collect_phone"]:
     if len(state["relevant_chunks"]) > 0:
         return "generate"
-    if state["retry_count"] < MAX_RETRIES:
+    elif state["retry_count"] < MAX_RETRIES:
         return "rewrite_query"
     return "collect_phone"
 

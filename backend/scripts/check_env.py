@@ -2,7 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from openai import OpenAI
-from qdrant_client import QdrantClient 
+from pinecone import Pinecone
 from langsmith import Client
 
 load_dotenv()
@@ -19,14 +19,10 @@ def main():
         print("FAIL-OpenAI")
 
     try:
-        qdrant=QdrantClient(
-            url=os.getenv("QDRANT_URL"),
-            api_key=os.getenv("QDRANT_API_KEY")
-        )
-        qdrant.get_collections()
-        print("OK-Qdrant")
+        Pinecone(api_key=os.getenv("PINECONE_API_KEY")).list_indexes()
+        print("OK-Pinecone")
     except Exception as e:
-        print("FAIL-Qdrant")
+        print("FAIL-Pinecone")
 
     try:
         Client().list_projects(limit=1)

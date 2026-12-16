@@ -2,6 +2,7 @@ from langgraph.types import interrupt
 from support_agent.notifications import send_telegram_message
 from langchain_core.output_parsers import StrOutputParser
 from support_agent.ticket import create_ticket
+import logging
 import re
 from support_agent.workflow.state import AgentState, Answer, ChunkGrade, Intent,Rewritten
 from support_agent.workflow.prompts import CLASSIFY_INTENT_PROMPT,REWRITE_QUERY_PROMPT,GRADE_CHUNK_PROMPT,GENERATE_ANSWER_PROMPT,CHITCHAT_PROMPT
@@ -120,6 +121,8 @@ sentence_filtering_chain = sentence_filtering_prompt | llm.with_structured_outpu
 
 import re
 
+logger = logging.getLogger(__name__)
+
 # def refiner(state:AgentState):
 #     question = state.get("rewritten_query", "") or state["question"]
 #     relevant_chunks=state["relevant_chunks"]
@@ -169,9 +172,10 @@ def generation_node(state: AgentState):
     if result.coverage == "partial":
         answer += prompts.PARTIAL_HANDOFF_NOTE
 
-    # Coverage "none" is a failed attempt too, so count it
+    # Anything short of full coverage sends the question back for another attempt,
+    # so count it. Without this, "partial" answers looped with no retry limit.
     retry_count = state["retry_count"]
-    if result.coverage == "none":
+    if result.coverage != "full":
         retry_count += 1
 
     return {
@@ -206,17 +210,20 @@ def escalate(state: AgentState) -> dict:
         ticket_id = create_ticket(
             reason, state["question"], state["chat_history"], phone)
     except Exception:
+        logger.exception("Could not save the support ticket, so no Telegram alert was sent")
         return {"answer": prompts.TICKET_FAILED_MESSAGE, "sources": []}
 
     # 2. Notify the team. A Telegram failure must not lose the ticket.
     recent = format_chat_history(state["chat_history"][-4:])
-    send_telegram_message(
+    sent = send_telegram_message(
         f"New support ticket #{ticket_id}\n"
         f"Reason: {reason}\n"
         f"Question: {state['question']}\n"
         f"Phone: {phone or 'not provided'}\n\n"
         f"Recent chat:\n{recent}"
     )
+    if not sent:
+        logger.warning("Ticket #%s was saved but the Telegram alert failed", ticket_id)
 
     # 3. Tell the customer.
     template = (

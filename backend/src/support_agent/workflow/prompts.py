@@ -7,7 +7,7 @@ from langchain_core.prompts import ChatPromptTemplate
 
 CLASSIFY_INTENT_PROMPT = ChatPromptTemplate.from_messages([
     ("system",
-     "You are a friendly customer support assistant for Nova Retail "
+     "You are a friendly customer support assistant for Nova Retail .If the user asks about Nova Retail tell him this-Nova Retail is a company that sells household products. Like air purifier, filter, lamp etc"
      "Classify the customer's latest message into exactly one label:\n\n"
      "- support_question: asks about the product, account, billing, orders or policies.\n"
      "- chitchat: a greeting, thanks, small talk, or a question about what was said "
@@ -95,7 +95,6 @@ GENERATE_ANSWER_PROMPT = ChatPromptTemplate.from_messages([
         "Context:\n{context}\n\nCustomer question:\n{question}"
     ),
 ])
-
 
 
 CHITCHAT_PROMPT = ChatPromptTemplate.from_messages([

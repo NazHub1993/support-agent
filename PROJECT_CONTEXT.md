@@ -1,21 +1,22 @@
 # CRAG Customer Support: project context (handoff, 2026-10-23)
 
-Paste or point a new session at this file to continue. Working dir: `D:\CRAG_Customer_Support\support-agent` (Windows, venv at `.venv`, Python 3.13).
+Paste or point a new session at this file to continue. Working dir: `D:\CRAG_Customer_Support\project\backend` (Windows, venv at `..\.venv`, Python 3.13).
 
 ## 1. What the project is
 Nova Retail customer-support agent: corrective-RAG pipeline on LangGraph.
-- **Stack:** Qdrant Cloud hybrid search (dense `text-embedding-3-small` + BM25 sparse, RRF fusion), `gpt-4o-mini` generator (`llm_model`), `gpt-4o` judge (`judge_model`, must differ from generator), DeepEval, optional LangSmith tracing, Postgres tickets (`database_url`), Telegram alerts.
+- **Stack:** Pinecone hybrid search (dense index `text-embedding-3-small` + sparse index `pinecone-sparse-english-v0`, client-side RRF k=60; was Qdrant Cloud until 2026-12-15), `gpt-4o-mini` generator (`llm_model`), `gpt-4o` judge (`judge_model`, must differ from generator), DeepEval, optional LangSmith tracing, Postgres tickets (`database_url`), Telegram alerts.
 - **Graph** (`src/support_agent/workflow/graph.py`): classify_intent -> rewrite_query -> retriever (top_k=5, prefetch 10) -> grader (per-chunk LLM relevance) -> generate. Routing in `routing.py`, `MAX_RETRIES=2`. Failure paths end at `collect_phone`, which calls `interrupt()`, then `escalate` (ticket + Telegram). Evals stop at the interrupt, so no tickets or Telegram messages are created.
 - **Config** in `config.py` / `.env`. `reranker_model` and CRAG thresholds exist in config but are NOT used by the pipeline.
-- **Collection name** comes from `QDRANT_COLLECTION` (default `nova_support_docs`). `hybrid_search` and `index_chunks` both read `settings.qdrant_collection`, so set the env var BEFORE importing `support_agent.config` to target another collection (the book scripts do this).
+- **Namespace** comes from `PINECONE_NAMESPACE` (default `nova_support_docs`). `hybrid_search` and `index_chunks` both read `settings.pinecone_namespace`, so set the env var BEFORE importing `support_agent.config` to target another corpus (the book scripts do this). Indexes: `nova-dense` (1536, cosine) and `nova-sparse` (dotproduct), aws us-east-1, created by `ensure_indexes()`. Chunk ids are `<sha256(source)[:16]>#<uuid5>`, so `delete_source()` finds a file's chunks by id prefix.
 
-## 2. Qdrant collections (cloud)
-| Collection | State |
+## 2. Vector store (Pinecone namespaces)
+The Qdrant Cloud cluster was deleted (free tier, inactivity) and new free Qdrant clusters need a card, so the store moved to Pinecone on 2026-12-15. Every namespace starts empty:
+| Namespace | How to build |
 |---|---|
-| `nova_support_docs` | **EMPTY.** A sync run deleted it and crashed. Re-run `sync_data.py` once manually (see section 7). |
-| `history_book_chesterton_semantic` | 395 chunks, book via the fixed semantic chunker. Current main book collection. |
-| `history_book_chesterton_recursive` | 452 chunks, book via 1,200-char recursive splitter (baseline comparison). |
-| `history_book_chesterton` | 132 points, junk from the OLD semantic chunker (1 to 37,590 char chunks). Safe to delete. |
+| `nova_support_docs` | `python scripts/new_arrival/sync_data.py`, type YES (no `ingest_state.json`, so it does a full rebuild; the old state is kept as `ingest_state.old.json`). |
+| `history_book_chesterton_semantic` | `python scripts/book/ingest_book.py --chunker semantic` (main book corpus, was 395 chunks). |
+| `history_book_chesterton_recursive` | `python scripts/book/ingest_book.py --chunker recursive` (baseline, was 452 chunks). |
+The README eval numbers were measured on Qdrant + BM25; re-run before quoting them for the Pinecone version.
 
 ## 3. Code changes made this session
 - `src/support_agent/chunking.py`: SemanticChunker now uses `breakpoint_threshold_amount=90`, then `enforce_chunk_size()` (max 1,500 chars via RecursiveCharacterTextSplitter with 150 overlap; merges neighbours under 200 chars). Book chunk sizes went from 1 / 115 median / 37,590 max to 157 / 913 / 1,498.
@@ -23,7 +24,7 @@ Nova Retail customer-support agent: corrective-RAG pipeline on LangGraph.
 - `workflow/state.py`: `Answer.answer` description changed from max 3 sentences to up to 5 sentences covering every key fact.
 - `workflow/nodes.py`: grader uses `grader_chain.batch(...)` (parallel); generation context is labelled `[Excerpt N]`.
 - `scripts/new_arrival/sync_data.py`: fixed `chunk_documents([document])` crash; state keyed by full resolved path (chunk `source` payload is the full path, so deletes now match); refuses to wipe the collection when run non-interactively.
-- `scripts/new_arrival/run_nightly_sync.bat`: wrapper for the scheduler (cd to project, UTF-8, logs to `logs\sync_data.log`). **Windows task NOT created yet.**
+- `scripts/new_arrival/run_nightly_sync.bat`: wrapper for the scheduler (cd to project\backend, UTF-8, logs to `logs\sync_data.log`). **Windows task NOT created yet.**
 - `scripts/book/ingest_book.py`: ingests the book into its own collection (`--chunker recursive|semantic`, `--preview`, `--dump`). Cleans the PDF: strips running headers and publisher ads, de-hyphenates, drops replacement chars, keeps PDF pages 13 to 253 only.
 - `tests/eval/book/eval_book.py`: RAG-only eval (starts at rewrite_query, skips the Nova-specific classifier). Metrics via DeepEval called directly (`a_measure`) because DeepEval's `evaluate()` crashes on Windows cp1252 console (emoji). Options: `--chunker`, `--tag`, `--ids`, `--limit`, `--no-metrics`, `--from-checkpoint`. Writes `book_rows_checkpoint*.json` before scoring and `book_results*.json` at the end.
 - New Nova data in `data/raw/public/`: `shipping_policy.txt`, `product_care_and_troubleshooting.txt`, `warranty_claims_guide.txt`, `orders_payments_account_faq.txt`, `store_locations.html`, `nova_rewards_terms.docx` (plus the original `faq_customers.txt`, `product_catalog.html`, `return_policy.pdf`). Authored by Claude to be consistent with existing facts. **Not ingested yet and no golden questions cover them.**
@@ -57,19 +58,19 @@ Nova eval earlier (old pipeline, 10 cases): 8/10 passed, Faithfulness and Releva
 4. **Not re-tested after the grader/generator change:** the Nova golden set (prompts are shared with the Nova agent) and escalate/decline behaviour on Nova. The 5 book unanswerable cases did pass 5/5.
 5. **Source-doc conflicts:** FAQ says replacement filters for the *Glow Lamp* are non-returnable, `return_policy.pdf` says *Air Purifier* filters; golden `refund-9` assumes the lamp. Earbuds: FAQ says opened earbuds non-returnable, PDF adds "unless defective". Needs a human decision.
 6. Run-to-run noise: results moved by 1 to 2 cases between runs; treat tiny differences as noise.
-7. `index_chunks` upsert with batch_size > 5 timed out on Qdrant Cloud (write timeout); keep 5.
+7. `index_chunks` now uses batch_size 32 (the batch-5 limit was a Qdrant Cloud write timeout). Pinecone vector counts are eventually consistent, so `count()` can lag a few seconds after an upsert.
 8. DeepEval `evaluate()` crashes on Windows consoles (cp1252 + rich emoji); use the direct-metric approach in `eval_book.py`.
 
 ## 7. Next steps (suggested order)
 1. Run once by hand, type YES: `python scripts/new_arrival/sync_data.py` (rebuilds `nova_support_docs` with all 9 files using the fixed chunker and creates `ingest_state.json`).
 2. Create the nightly task (PowerShell):
-   `Register-ScheduledTask -TaskName "NovaRetailDataSync" -Action (New-ScheduledTaskAction -Execute "D:\CRAG_Customer_Support\support-agent\scripts\new_arrival\run_nightly_sync.bat" -WorkingDirectory "D:\CRAG_Customer_Support\support-agent") -Trigger (New-ScheduledTaskTrigger -Daily -At 2:00AM) -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1))`
+   `Register-ScheduledTask -TaskName "NovaRetailDataSync" -Action (New-ScheduledTaskAction -Execute "D:\CRAG_Customer_Support\project\backend\scripts\new_arrival\run_nightly_sync.bat" -WorkingDirectory "D:\CRAG_Customer_Support\project\backend") -Trigger (New-ScheduledTaskTrigger -Daily -At 2:00AM) -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1))`
 3. Write golden questions for the 6 new Nova files (about 40, with cross-document and unanswerable cases) and re-run the Nova eval to check for regressions from the prompt changes.
 4. Add a reranker + larger top_k and re-test the 19 problem book cases, then the full 50.
 5. Resolve the filter/earbuds conflicts and the duplicate `golden4.json`.
-6. Optionally delete the junk `history_book_chesterton` collection.
+6. (Done: the junk `history_book_chesterton` collection went with the deleted Qdrant cluster.)
 
-## 8. Handy commands (from `support-agent/`)
+## 8. Handy commands (from `project/backend/`)
 ```
 # full book eval (semantic collection), ~10-15 min incl. scoring
 set PYTHONUTF8=1 && .venv\Scripts\python.exe -I tests\eval\book\eval_book.py --chunker semantic --tag full_sem
@@ -81,3 +82,6 @@ set PYTHONUTF8=1 && .venv\Scripts\python.exe -I tests\eval\book\eval_book.py --c
 .venv\Scripts\python.exe -I scripts\book\ingest_book.py --chunker semantic
 ```
 Use `python -I` for scripts touching downloaded/untrusted files; the scripts add `src/` to `sys.path` themselves.
+
+## Layout (2026-12-14)
+Backend code moved to `backend/` (src, scripts, tests, data, data_book, pyproject, .env); `frontend/` and `.venv/` stay at the project root. Paths in this file are relative to `backend/` unless they start with `frontend/`. Run all commands from `backend/`. `ingest_state.json` still holds old `support-agent\...` absolute paths, so the next `sync_data.py` run treats every file as new. The FastAPI app is `backend/server.py` (not inside the package); start it from `backend/` with `python -m uvicorn server:api --port 8000`.

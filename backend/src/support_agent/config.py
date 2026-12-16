@@ -16,10 +16,14 @@ class Settings(BaseSettings):
     judge_model: str = "gpt-4o"
     embedding_model: str = "text-embedding-3-small"
 
-    #qdrant
-    qdrant_url: str
-    qdrant_api_key : SecretStr
-    qdrant_collection : str ="nova_support_docs"
+    # Pinecone (serverless): one dense index + one sparse index, shared by every corpus.
+    # Each corpus lives in its own namespace (the Nova docs, the book eval collections).
+    pinecone_api_key: SecretStr
+    pinecone_dense_index: str = "nova-dense"
+    pinecone_sparse_index: str = "nova-sparse"
+    pinecone_namespace: str = "nova_support_docs"
+    pinecone_cloud: str = "aws"
+    pinecone_region: str = "us-east-1"        # the free Starter plan only offers aws us-east-1
 
     #Retrieval and CRAG
     reranker_model: str = "BAAI/bge-reranker-base" 
